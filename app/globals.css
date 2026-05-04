@@ -1,26 +1,28 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --accent: #E8FF47;
+  --surface: #0A0A0F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Grid Background */
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Animations from your original code */
+@keyframes pulse1 { 0%,100%{transform:scale(1);opacity:0.3} 50%{transform:scale(1.2);opacity:0.5} }
+@keyframes pulse2 { 0%,100%{transform:scale(1);opacity:0.2} 50%{transform:scale(1.15);opacity:0.35} }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-orb-1 { animation: pulse1 8s ease-in-out infinite; }
+.animate-orb-2 { animation: pulse2 10s ease-in-out infinite; }
+
+/* Selection color */
+::selection {
+  background: var(--accent);
+  color: #000;
 }

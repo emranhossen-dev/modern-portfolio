@@ -1,46 +1,36 @@
-"use client"
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Menu, X } from "lucide-react"
-import Link from "next/link"
-import { ThemeToggle } from "../theme-toggle"
-
-const links = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
-]
+"use client";
+import { useState, useEffect } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="fixed w-full z-50 top-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="font-bold text-xl tracking-tighter">JD<span className="text-blue-500">.</span></Link>
-        
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <Link key={link.name} href={link.href} className="text-sm font-medium hover:text-blue-500 transition-colors">{link.name}</Link>
-          ))}
-          <ThemeToggle />
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 flex items-center justify-between px-6 md:px-12 ${isScrolled ? "bg-[#0A0A0F]/80 backdrop-blur-lg border-b border-white/10" : "bg-transparent"}`}>
+      <div className="flex items-center gap-2">
+        <div className="w-8 h-8 bg-[#E8FF47] rounded-lg flex items-center justify-center font-mono font-bold text-black text-xs">
+          &lt;/&gt;
         </div>
-
-        <div className="md:hidden flex items-center gap-4">
-          <ThemeToggle />
-          <button onClick={() => setIsOpen(!isOpen)}>{isOpen ? <X /> : <Menu />}</button>
-        </div>
+        <span className="font-display font-bold text-lg uppercase tracking-tight">
+          Emran<span className="text-[#E8FF47]">Dev</span>
+        </span>
+      </div>
+      
+      <div className="hidden md:flex gap-2">
+        {['Home', 'About', 'Skills', 'Projects', 'Contact'].map((item) => (
+          <a key={item} href={`#${item.toLowerCase()}`} className="px-4 py-2 text-sm font-medium text-white/60 hover:text-[#E8FF47] transition-colors">
+            {item}
+          </a>
+        ))}
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="md:hidden p-6 bg-white dark:bg-zinc-950 border-b flex flex-col gap-4">
-          {links.map((link) => (
-            <Link key={link.name} href={link.href} onClick={() => setIsOpen(false)} className="text-lg font-medium">{link.name}</Link>
-          ))}
-        </motion.div>
-      )}
+      <ThemeToggle />
     </nav>
-  )
+  );
 }
